@@ -1,0 +1,88 @@
+﻿@model List<SmartCanteenProject.Models.Order>
+
+@{
+    ViewData["Title"] = "My Orders";
+}
+
+<div class="container py-5">
+
+    <h2 class="fw-bold mb-4">My Orders</h2>
+
+    <p class="text-muted mb-4">
+        Lihat riwayat pesanan dan status pemesanan kamu.
+    </p>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            Belum ada pesanan.
+            <a href="/Menu" class="alert-link">Mulai pesan makanan</a>
+        </div>
+    }
+    else
+    {
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Tanggal</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var order in Model)
+                            {
+                                <tr>
+                                    <td>#@order.OrderId</td>
+
+                                    <td>
+                                        @order.OrderDate.ToString("dd MMM yyyy HH:mm")
+                                    </td>
+
+                                    <td>
+                                        Rp @order.TotalAmount.ToString("N0")
+                                    </td>
+
+                                    <td>
+                                        @if (order.Status == "Pending")
+                                        {
+                                            <span class="badge bg-warning text-dark">
+                                                Pending
+                                            </span>
+                                        }
+                                        else if (order.Status == "Completed")
+                                        {
+                                            <span class="badge bg-success">
+                                                Completed
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">
+                                                @order.Status
+                                            </span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+
+                    </table>
+                </div>
+
+            </div>
+        </div>
+    }
+
+    <a href="/Menu" class="btn btn-success mt-4">
+        Order More Food
+    </a>
+
+</div>

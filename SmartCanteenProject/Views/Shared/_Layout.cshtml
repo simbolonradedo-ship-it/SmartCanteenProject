@@ -1,0 +1,161 @@
+﻿
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - SmartCanteen</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
+    <style>
+            body {
+                background: #f5f7f6;
+                font-family: 'Segoe UI', sans-serif;
+                color: #263b35;
+            }
+
+            .navbar {
+                background: #064e3b;
+                padding: 15px 0;
+            }
+
+            .navbar-brand {
+                color: white !important;
+                font-size: 25px;
+                font-weight: 700;
+            }
+
+                .navbar-brand span {
+                    color: #a7f3d0;
+                }
+
+            .nav-link {
+                color: #e5f5ed !important;
+                font-weight: 500;
+                margin-left: 15px;
+            }
+
+                .nav-link:hover {
+                    color: #a7f3d0 !important;
+                }
+
+            .admin-link {
+                background: #a7f3d0;
+                color: #064e3b !important;
+                border-radius: 8px;
+                padding: 8px 15px !important;
+            }
+
+                .admin-link:hover {
+                    background: white;
+                    color: #064e3b !important;
+                }
+
+            .main-content {
+                min-height: 80vh;
+                padding: 35px 0;
+            }
+
+            footer {
+                background: #064e3b;
+                color: white;
+                padding: 20px 0;
+                text-align: center;
+            }
+
+                footer p {
+                    margin: 0;
+                    color: #d1fae5;
+                }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <div class="container">
+
+                <a class="navbar-brand"
+                   asp-controller="Home"
+                   asp-action="Index">
+                    Smart<span>Canteen</span>
+                </a>
+
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#mainNavbar">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNavbar">
+
+                    <ul class="navbar-nav ms-auto">
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Home"
+                               asp-action="Index">
+                                Home
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Menu"
+                               asp-action="Index">
+                                Menu
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Cart"
+                               asp-action="Index">
+                                My Cart
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="MyOrders"
+                               asp-action="Index">
+                                My Orders
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link admin-link"
+                               asp-controller="Admin"
+                               asp-action="Index">
+                                Admin Dashboard
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container main-content">
+        <main role="main">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 SmartCanteen | Digital Cafeteria & Order Management</p>
+        </div>
+    </footer>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

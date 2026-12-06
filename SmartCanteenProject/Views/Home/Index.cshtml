@@ -1,0 +1,417 @@
+﻿@model List<SmartCanteenProject.Models.MenuItem>
+
+@{
+    ViewData["Title"] = "SmartCanteen";
+
+    var foodItem = Model?.FirstOrDefault(x =>
+        x.CategoryName == "Food");
+
+    var drinkItem = Model?.FirstOrDefault(x =>
+        x.CategoryName == "Drink" ||
+        x.CategoryName == "Drinks");
+
+    var dessertItem = Model?.FirstOrDefault(x =>
+        x.CategoryName == "Dessert" ||
+        x.CategoryName == "Desserts");
+}
+
+<style>
+    .hero {
+        background: linear-gradient(120deg, #064e3b, #0f766e);
+        border-radius: 24px;
+        padding: 55px 45px;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 30px;
+        flex-wrap: wrap;
+        margin-bottom: 45px;
+    }
+
+    .hero-content {
+        max-width: 550px;
+    }
+
+    .hero h1 {
+        font-size: 46px;
+        font-weight: 800;
+        line-height: 1.2;
+        margin-bottom: 20px;
+    }
+
+    .hero p {
+        font-size: 17px;
+        color: #d1fae5;
+        margin-bottom: 28px;
+    }
+
+    .hero-image {
+        width: 320px;
+        max-width: 100%;
+        border-radius: 20px;
+        object-fit: cover;
+        box-shadow: 0 15px 35px rgba(0,0,0,.2);
+    }
+
+    .btn-order {
+        background: #fbbf24;
+        color: #064e3b;
+        border-radius: 10px;
+        padding: 13px 25px;
+        font-weight: 700;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+        .btn-order:hover {
+            background: #f59e0b;
+            color: #064e3b;
+        }
+
+    .section-title {
+        font-size: 28px;
+        font-weight: 750;
+        color: #064e3b;
+        margin-bottom: 10px;
+    }
+
+    .section-subtitle {
+        color: #718078;
+        margin-bottom: 25px;
+    }
+
+    /* EXPLORE CATEGORIES */
+    .category-card {
+        background: white;
+        border-radius: 16px;
+        padding: 30px 15px;
+        text-align: center;
+        box-shadow: 0 4px 15px rgba(0,0,0,.04);
+        transition: .2s;
+        display: block;
+        text-decoration: none;
+        height: 100%;
+        border: 1px solid #edf3ef;
+    }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,.09);
+            background: #f0fdf4;
+        }
+
+    .category-icon {
+        font-size: 38px;
+        margin-bottom: 15px;
+    }
+
+    .category-card h5 {
+        font-weight: 700;
+        color: #064e3b;
+        margin-bottom: 8px;
+    }
+
+    .category-card p {
+        font-size: 13px;
+        color: #718078;
+        margin: 0;
+    }
+
+    /* POPULAR MENU */
+    .food-card {
+        background: white;
+        border-radius: 18px;
+        overflow: hidden;
+        border: none;
+        box-shadow: 0 5px 20px rgba(0,0,0,.05);
+        transition: .2s;
+        height: 100%;
+    }
+
+        .food-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,.10);
+        }
+
+    .popular-image {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+    }
+
+    .food-card-body {
+        padding: 20px;
+    }
+
+    .food-card h5 {
+        font-weight: 700;
+        color: #064e3b;
+        min-height: 48px;
+    }
+
+    .food-price {
+        font-size: 20px;
+        font-weight: 800;
+        color: #0f766e;
+    }
+
+    .food-label {
+        background: #d1fae5;
+        color: #065f46;
+        border-radius: 20px;
+        padding: 5px 12px;
+        font-size: 12px;
+        font-weight: 600;
+        display: inline-block;
+    }
+
+    .btn-menu {
+        display: inline-block;
+        width: 100%;
+        background: #47845d;
+        color: white;
+        padding: 10px;
+        border-radius: 8px;
+        text-align: center;
+        text-decoration: none;
+        font-weight: 600;
+        margin-top: 15px;
+    }
+
+        .btn-menu:hover {
+            background: #065f46;
+            color: white;
+        }
+
+    .popular-empty {
+        padding: 30px;
+        text-align: center;
+        background: white;
+        border-radius: 15px;
+        color: #718078;
+    }
+
+    @@media (max-width: 768px) {
+        .hero {
+            padding: 35px 25px;
+            text-align: center;
+            justify-content: center;
+        }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+
+        .hero-image {
+            width: 100%;
+        }
+    }
+</style>
+
+<!-- HERO SECTION -->
+<div class="hero">
+    <div class="hero-content">
+
+        <span class="food-label">
+            SMART • FAST • DELICIOUS
+        </span>
+
+        <h1>
+            Good Food.<br />
+            Good Mood.
+        </h1>
+
+        <p>
+            Pesan makanan favoritmu dengan mudah.
+            Nikmati pengalaman kantin yang lebih cepat,
+            praktis, dan nyaman bersama SmartCanteen.
+        </p>
+
+        <a asp-controller="Menu"
+           asp-action="Index"
+           class="btn-order">
+            Explore Our Menu →
+        </a>
+
+    </div>
+
+    <img class="hero-image"
+         src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=700&q=80"
+         alt="Pilihan makanan SmartCanteen" />
+</div>
+
+<!-- EXPLORE CATEGORIES -->
+<section class="mb-5">
+
+    <h2 class="section-title">
+        Explore Categories
+    </h2>
+
+    <p class="section-subtitle">
+        Pilih kategori dan temukan menu favoritmu di SmartCanteen.
+    </p>
+
+    <div class="row g-4">
+
+        <div class="col-6 col-md-3">
+            <a href="/Menu?category=Food" class="category-card">
+                <div class="category-icon">🍛</div>
+                <h5>Food</h5>
+                <p>Makanan lezat untuk mengisi energimu.</p>
+            </a>
+        </div>
+
+        <div class="col-6 col-md-3">
+            <a href="/Menu?category=Drinks" class="category-card">
+                <div class="category-icon">🥤</div>
+                <h5>Drinks</h5>
+                <p>Minuman segar untuk menemani harimu.</p>
+            </a>
+        </div>
+
+        <div class="col-6 col-md-3">
+            <a href="/Menu?category=Snacks" class="category-card">
+                <div class="category-icon">🍟</div>
+                <h5>Snacks</h5>
+                <p>Camilan lezat untuk waktu santai.</p>
+            </a>
+        </div>
+
+        <div class="col-6 col-md-3">
+            <a href="/Menu?category=Desserts" class="category-card">
+                <div class="category-icon">🍰</div>
+                <h5>Desserts</h5>
+                <p>Makanan manis untuk penutup harimu.</p>
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<!-- POPULAR MENU -->
+<section class="mb-5">
+
+    <h2 class="section-title">
+        Popular Menu
+    </h2>
+
+    <p class="section-subtitle">
+        Pilihan menu favorit yang bisa kamu pesan langsung.
+    </p>
+
+    <div class="row g-4">
+
+        <!-- FOOD -->
+        <div class="col-12 col-md-6 col-lg-4">
+            <div class="food-card">
+
+                <img class="popular-image"
+                     src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=700&q=80"
+                     alt="Food Menu" />
+
+                <div class="food-card-body">
+
+                    <span class="food-label">🍛 FOOD</span>
+
+                    @if (foodItem != null)
+                    {
+                        <h5 class="mt-3">
+                            @foodItem.MenuName
+                        </h5>
+
+                        <div class="food-price">
+                            Rp @foodItem.Price.ToString("N0")
+                        </div>
+                    }
+                    else
+                    {
+                        <h5 class="mt-3">
+                            Menu belum tersedia
+                        </h5>
+                    }
+
+                    <a href="/Menu?category=Food" class="btn-menu">
+                        Lihat Menu & Pesan
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- DRINK -->
+        <div class="col-12 col-md-6 col-lg-4">
+            <div class="food-card">
+
+                <img class="popular-image"
+                     src="https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=700&q=80"
+                     alt="Drink Menu" />
+
+                <div class="food-card-body">
+
+                    <span class="food-label">🥤 DRINK</span>
+
+                    @if (drinkItem != null)
+                    {
+                        <h5 class="mt-3">
+                            @drinkItem.MenuName
+                        </h5>
+
+                        <div class="food-price">
+                            Rp @drinkItem.Price.ToString("N0")
+                        </div>
+                    }
+                    else
+                    {
+                        <h5 class="mt-3">
+                            Menu belum tersedia
+                        </h5>
+                    }
+
+                    <a href="/Menu?category=Drinks" class="btn-menu">
+                        Lihat Menu & Pesan
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- DESSERT -->
+        <div class="col-12 col-md-6 col-lg-4">
+            <div class="food-card">
+
+                <img class="popular-image"
+                     src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=80"
+                     alt="Dessert Menu" />
+
+                <div class="food-card-body">
+
+                    <span class="food-label">🍰 DESSERT</span>
+
+                    @if (dessertItem != null)
+                    {
+                        <h5 class="mt-3">
+                            @dessertItem.MenuName
+                        </h5>
+
+                        <div class="food-price">
+                            Rp @dessertItem.Price.ToString("N0")
+                        </div>
+                    }
+                    else
+                    {
+                        <h5 class="mt-3">
+                            Menu belum tersedia
+                        </h5>
+                    }
+
+                    <a href="/Menu?category=Desserts" class="btn-menu">
+                        Lihat Menu & Pesan
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>

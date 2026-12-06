@@ -1,0 +1,197 @@
+﻿@model List<SmartCanteenProject.Models.Order>
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+    decimal totalRevenue = Model.Sum(o => o.TotalAmount);
+    int totalOrders = Model.Count;
+    int pendingOrders = Model.Count(o => o.Status == "Pending");
+    int completedOrders = Model.Count(o => o.Status == "Completed");
+}
+
+<div class="container-fluid py-4">
+
+    <div class="mb-4">
+        <h1 class="fw-bold">Admin Dashboard</h1>
+        <p class="text-muted">Kelola pesanan dan transaksi SmartCanteen.</p>
+    </div>
+
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-info alert-dismissible fade show">
+            @TempData["Message"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="row g-4 mb-4">
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 p-3">
+                <h6 class="text-muted">Total Pesanan</h6>
+                <h2 class="fw-bold text-primary">@totalOrders</h2>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 p-3">
+                <h6 class="text-muted">Pesanan Pending</h6>
+                <h2 class="fw-bold text-warning">@pendingOrders</h2>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 p-3">
+                <h6 class="text-muted">Pesanan Completed</h6>
+                <h2 class="fw-bold text-success">@completedOrders</h2>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 p-3">
+                <h6 class="text-muted">Total Transaksi</h6>
+                <h2 class="fw-bold text-success">
+                    Rp @totalRevenue.ToString("N0")
+                </h2>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="card shadow-sm border-0">
+
+        <div class="card-header bg-dark text-white py-3">
+            <h5 class="mb-0">Daftar Pesanan</h5>
+        </div>
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>No. Pesanan</th>
+                            <th>Tanggal</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                            <th>Ubah Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var order in Model)
+                        {
+                            <tr>
+
+                                <td class="fw-semibold">#@order.OrderId</td>
+
+                                <td>
+                                    @order.OrderDate.ToString("dd/MM/yyyy HH:mm")
+                                </td>
+
+                                <td>
+                                    Rp @order.TotalAmount.ToString("N0")
+                                </td>
+
+                                <td>
+                                    @if (order.Status == "Pending")
+                                    {
+                                        <span class="badge bg-warning text-dark">
+                                            Pending
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-success">
+                                            Completed
+                                        </span>
+                                    }
+                                </td>
+
+                                <td>
+                                    <form asp-controller="Admin"
+                                          asp-action="UpdateStatus"
+                                          method="post"
+                                          class="d-flex gap-2">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <input type="hidden"
+                                               name="orderId"
+                                               value="@order.OrderId" />
+
+                                        <select name="status"
+                                                class="form-select form-select-sm">
+
+                                            <option value="Pending"
+                                                    selected="@(order.Status == "Pending")">
+                                                Pending
+                                            </option>
+
+                                            <option value="Completed"
+                                                    selected="@(order.Status == "Completed")">
+                                                Completed
+                                            </option>
+
+                                        </select>
+
+                                        <button type="submit"
+                                                class="btn btn-primary btn-sm">
+                                            Simpan
+                                        </button>
+
+                                    </form>
+                                </td>
+
+                                <td>
+                                    @if (order.Status == "Completed")
+                                    {
+                                        <form asp-controller="Admin"
+                                              asp-action="DeleteOrder"
+                                              method="post"
+                                              onsubmit="return confirm('Apakah Anda yakin ingin menghapus pesanan #@order.OrderId? Data pesanan dan detailnya akan dihapus permanen.');">
+
+                                            @Html.AntiForgeryToken()
+
+                                            <input type="hidden"
+                                                   name="orderId"
+                                                   value="@order.OrderId" />
+
+                                            <button type="submit"
+                                                    class="btn btn-danger btn-sm">
+                                                Hapus
+                                            </button>
+
+                                        </form>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted small">
+                                            Belum tersedia
+                                        </span>
+                                    }
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            @if (Model.Count == 0)
+            {
+                <div class="text-center text-muted py-4">
+                    Belum ada pesanan masuk.
+                </div>
+            }
+
+        </div>
+    </div>
+
+</div>
